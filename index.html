@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aurora Serenity Home — Private Guest Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ivory: #F9F6F0;
+    --ivory-dark: #EDE8DF;
+    --taupe: #B8A99A;
+    --taupe-light: #D6CBBC;
+    --taupe-dark: #7A6A5E;
+    --forest: #2D4A3E;
+    --forest-light: #3D6356;
+    --forest-pale: #E8EFEC;
+    --gold: #B5963E;
+    --gold-light: #D4AF5A;
+    --gold-pale: #F5EED8;
+    --charcoal: #2A2520;
+    --text-main: #3A322C;
+    --text-muted: #7A6A5E;
+    --white: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  html { scroll-behavior: smooth; }
+  
+  body {
+    background: var(--ivory);
+    color: var(--text-main);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── PASSWORD GATE ── */
+  #password-gate {
+    position: fixed; inset: 0;
+    background: var(--forest);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 2rem;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+  }
+  #password-gate.hidden { opacity: 0; visibility: hidden; }
+  .gate-logo {
+    text-align: center;
+    color: var(--ivory);
+  }
+  .gate-logo .eyebrow {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 1rem;
+  }
+  .gate-logo h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 6vw, 3rem);
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    line-height: 1.2;
+  }
+  .gate-logo p {
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    color: var(--taupe-light);
+    margin-top: 0.5rem;
+  }
+  .gate-divider {
+    width: 60px; height: 1px;
+    background: var(--gold);
+    margin: 0.5rem auto;
+  }
+  .gate-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    max-width: 320px;
+    text-align: center;
+  }
+  .gate-form label {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--taupe-light);
+  }
+  .gate-form input {
+    width: 100%;
+    padding: 1rem 1.5rem;
+    background: rgba(249,246,240,0.08);
+    border: 1px solid rgba(181,150,62,0.35);
+    color: var(--ivory);
+    font-family: 'Jost', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.15em;
+    text-align: center;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+  .gate-form input:focus { border-color: var(--gold-light); }
+  .gate-form input::placeholder { color: rgba(249,246,240,0.3); }
+  .gate-btn {
+    padding: 1rem 2rem;
+    background: var(--gold);
+    color: var(--charcoal);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  .gate-btn:hover { background: var(--gold-light); }
+  .gate-error {
+    color: #E07070;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    min-height: 1.2em;
+  }
+  .gate-hint {
+    font-size: 0.68rem;
+    color: rgba(249,246,240,0.3);
+    letter-spacing: 0.1em;
+    margin-top: 1rem;
+  }
+
+  /* ── NAV ── */
+  #nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(249,246,240,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--ivory-dark);
+    transition: transform 0.4s ease;
+  }
+  #nav.hide { transform: translateY(-100%); }
+  .nav-inner {
+    max-width: 1200px; margin: 0 auto;
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+  .nav-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: var(--text-main);
+    text-decoration: none;
+  }
+  .nav-brand span { color: var(--gold); }
+  .nav-links {
+    display: flex; gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--forest); }
+  @media (max-width: 768px) { .nav-links { display: none; } }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    background: linear-gradient(165deg, var(--forest) 0%, #1a2e26 60%, #0e1c17 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-texture {
+    position: absolute; inset: 0;
+    background-image: 
+      radial-gradient(ellipse at 20% 50%, rgba(181,150,62,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(61,99,86,0.3) 0%, transparent 50%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23B5963E' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-size: 0.62rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 1.5rem;
+    animation: fadeUp 1s ease 0.2s both;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 10vw, 6.5rem);
+    font-weight: 300;
+    color: var(--ivory);
+    letter-spacing: 0.03em;
+    line-height: 1.05;
+    animation: fadeUp 1s ease 0.4s both;
+  }
+  .hero-title em { font-style: italic; color: var(--gold-light); }
+  .hero-divider {
+    width: 80px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 2rem auto;
+    animation: fadeUp 1s ease 0.6s both;
+  }
+  .hero-sub {
+    font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+    color: rgba(249,246,240,0.65);
+    max-width: 520px;
+    letter-spacing: 0.05em;
+    animation: fadeUp 1s ease 0.7s both;
+    line-height: 1.9;
+  }
+  .hero-cards {
+    display: flex; flex-wrap: wrap; gap: 1rem;
+    justify-content: center;
+    margin-top: 3.5rem;
+    animation: fadeUp 1s ease 0.9s both;
+  }
+  .hero-card {
+    background: rgba(249,246,240,0.06);
+    border: 1px solid rgba(181,150,62,0.25);
+    padding: 1.2rem 1.8rem;
+    min-width: 140px;
+    text-align: center;
+    backdrop-filter: blur(8px);
+  }
+  .hero-card-label {
+    font-size: 0.58rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 0.4rem;
+  }
+  .hero-card-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    color: var(--ivory);
+    font-weight: 400;
+  }
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    animation: fadeUp 1s ease 1.2s both;
+  }
+  .hero-scroll span {
+    font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: rgba(249,246,240,0.3);
+  }
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(180deg, var(--gold), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  /* ── SECTION BASICS ── */
+  section { padding: 6rem 1.5rem; }
+  .section-inner { max-width: 900px; margin: 0 auto; }
+  .section-wide { max-width: 1100px; margin: 0 auto; }
+
+  .section-eyebrow {
+    font-size: 0.62rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .section-eyebrow::after {
+    content: '';
+    flex: 1;
+    max-width: 40px; height: 1px;
+    background: var(--gold);
+    opacity: 0.5;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 300;
+    letter-spacing: 0.03em;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+    color: var(--text-main);
+  }
+  .section-title em { font-style: italic; color: var(--forest); }
+  .section-lead {
+    font-size: 1rem;
+    color: var(--text-muted);
+    max-width: 600px;
+    line-height: 1.9;
+    margin-bottom: 3rem;
+  }
+  .section-divider {
+    width: 50px; height: 1px;
+    background: var(--gold);
+    opacity: 0.4;
+    margin: 3rem 0;
+  }
+
+  /* ── ABOUT / HOSTS ── */
+  #hosts { background: var(--forest); }
+  #hosts .section-eyebrow { color: var(--gold-light); }
+  #hosts .section-eyebrow::after { background: var(--gold-light); }
+  #hosts .section-title { color: var(--ivory); }
+  #hosts .section-lead { color: rgba(249,246,240,0.6); }
+  .hosts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5px;
+    margin-top: 3rem;
+    border: 1.5px solid rgba(181,150,62,0.2);
+  }
+  .host-card {
+    background: rgba(249,246,240,0.04);
+    padding: 2.5rem 2rem;
+    transition: background 0.3s;
+  }
+  .host-card:hover { background: rgba(249,246,240,0.07); }
+  .host-icon {
+    font-size: 1.8rem; margin-bottom: 1rem;
+    opacity: 0.85;
+  }
+  .host-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; font-weight: 400;
+    color: var(--ivory); margin-bottom: 0.5rem;
+    letter-spacing: 0.03em;
+  }
+  .host-card p {
+    font-size: 0.82rem; line-height: 1.8;
+    color: rgba(249,246,240,0.5);
+  }
+
+  /* ── HOUSE MANUAL ── */
+  #manual { background: var(--ivory-dark); }
+  .manual-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1rem;
+  }
+  .manual-item {
+    background: var(--white);
+    border: 1px solid var(--ivory-dark);
+    padding: 1.8rem 1.5rem;
+    display: flex; gap: 1rem;
+    align-items: flex-start;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .manual-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(42,37,32,0.08);
+  }
+  .manual-icon {
+    font-size: 1.5rem; flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+  .manual-item h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; font-weight: 500;
+    margin-bottom: 0.3rem;
+    letter-spacing: 0.03em;
+  }
+  .manual-item p {
+    font-size: 0.78rem; color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  /* ── HOW THINGS WORK ── */
+  .how-accordion { margin-top: 2rem; }
+  .accord-item {
+    border-bottom: 1px solid var(--ivory-dark);
+    overflow: hidden;
+  }
+  .accord-btn {
+    width: 100%; background: none; border: none;
+    padding: 1.5rem 0;
+    display: flex; align-items: center; justify-content: space-between;
+    cursor: pointer; text-align: left;
+    gap: 1rem;
+  }
+  .accord-btn-left {
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .accord-btn-icon { font-size: 1.3rem; }
+  .accord-btn-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem; font-weight: 400;
+    color: var(--text-main);
+    letter-spacing: 0.03em;
+  }
+  .accord-arrow {
+    color: var(--gold); font-size: 1rem;
+    transition: transform 0.3s;
+    flex-shrink: 0;
+  }
+  .accord-item.open .accord-arrow { transform: rotate(180deg); }
+  .accord-body {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s;
+    padding: 0 0 0 2.8rem;
+  }
+  .accord-item.open .accord-body {
+    max-height: 500px;
+    padding-bottom: 1.5rem;
+  }
+  .accord-body p, .accord-body li {
+    font-size: 0.88rem; color: var(--text-muted);
+    line-height: 1.9;
+  }
+  .accord-body ol, .accord-body ul {
+    padding-left: 1.2rem; margin-top: 0.5rem;
+  }
+  .accord-body li { margin-bottom: 0.3rem; }
+  .video-placeholder {
+    background: var(--forest-pale);
+    border: 1px dashed var(--taupe-light);
+    padding: 1.5rem;
+    margin-top: 1rem;
+    display: flex; align-items: center; gap: 0.8rem;
+    color: var(--forest);
+    font-size: 0.8rem; letter-spacing: 0.05em;
+  }
+  .video-placeholder span { font-size: 1.5rem; }
+
+  /* ── FAQ ── */
+  #faq { background: var(--gold-pale); }
+  .faq-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .faq-card {
+    background: var(--white);
+    border-left: 3px solid var(--gold);
+    padding: 1.8rem 1.5rem;
+  }
+  .faq-q {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem; font-weight: 500;
+    margin-bottom: 0.7rem;
+    letter-spacing: 0.02em;
+    color: var(--text-main);
+  }
+  .faq-a {
+    font-size: 0.83rem; color: var(--text-muted);
+    line-height: 1.85;
+  }
+
+  /* ── EMERGENCY ── */
+  #emergency { background: var(--charcoal); }
+  #emergency .section-eyebrow { color: #E07070; }
+  #emergency .section-eyebrow::after { background: #E07070; }
+  #emergency .section-title { color: var(--ivory); }
+  #emergency .section-lead { color: rgba(249,246,240,0.5); }
+  .emergency-steps {
+    display: flex; flex-direction: column; gap: 1px;
+    margin: 2rem 0;
+  }
+  .e-step {
+    background: rgba(249,246,240,0.04);
+    border: 1px solid rgba(249,246,240,0.08);
+    padding: 1.5rem;
+    display: flex; gap: 1.5rem; align-items: flex-start;
+  }
+  .e-step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; color: rgba(181,150,62,0.4);
+    line-height: 1; flex-shrink: 0; width: 2rem;
+  }
+  .e-step h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; color: var(--ivory);
+    margin-bottom: 0.3rem;
+  }
+  .e-step p {
+    font-size: 0.82rem; color: rgba(249,246,240,0.45);
+    line-height: 1.8;
+  }
+  .emergency-cta {
+    display: inline-flex; align-items: center; gap: 0.8rem;
+    background: #C0392B;
+    color: white;
+    padding: 1.2rem 2.5rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    font-family: 'Jost', sans-serif;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.3s;
+    margin-top: 1.5rem;
+  }
+  .emergency-cta:hover { background: #E74C3C; }
+
+  /* ── CHECKOUT ── */
+  #checkout { background: var(--forest-pale); }
+  .checkout-list {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 0.8rem;
+    margin-top: 2rem;
+  }
+  .checkout-list li {
+    display: flex; align-items: center; gap: 1rem;
+    background: var(--white);
+    padding: 1.1rem 1.5rem;
+    border: 1px solid var(--ivory-dark);
+    font-size: 0.88rem;
+    color: var(--text-main);
+  }
+  .checkout-list li::before {
+    content: '○';
+    color: var(--gold);
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  /* ── GUIDELINES ── */
+  #guidelines { background: var(--ivory); }
+  .guide-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  .guide-card {
+    padding: 2rem 1.5rem;
+    border: 1px solid var(--ivory-dark);
+    position: relative;
+    overflow: hidden;
+  }
+  .guide-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--forest);
+  }
+  .guide-card h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-weight: 500;
+    margin-bottom: 0.6rem; margin-left: 0.8rem;
+  }
+  .guide-card p {
+    font-size: 0.82rem; color: var(--text-muted);
+    line-height: 1.8; margin-left: 0.8rem;
+  }
+
+  /* ── LOCAL RECS ── */
+  #local { background: var(--forest); }
+  #local .section-eyebrow { color: var(--gold-light); }
+  #local .section-eyebrow::after { background: var(--gold-light); }
+  #local .section-title { color: var(--ivory); }
+  #local .section-lead { color: rgba(249,246,240,0.55); }
+  .recs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1px;
+    margin-top: 2rem;
+    border: 1px solid rgba(181,150,62,0.15);
+  }
+  .rec-card {
+    background: rgba(249,246,240,0.04);
+    padding: 2rem 1.5rem;
+    transition: background 0.3s;
+  }
+  .rec-card:hover { background: rgba(249,246,240,0.08); }
+  .rec-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+  .rec-category {
+    font-size: 0.6rem; letter-spacing: 0.3em;
+    text-transform: uppercase; color: var(--gold-light);
+    margin-bottom: 0.5rem;
+  }
+  .rec-card h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem; color: var(--ivory);
+    font-weight: 400; letter-spacing: 0.03em;
+    margin-bottom: 0.4rem;
+  }
+  .rec-card p {
+    font-size: 0.78rem; color: rgba(249,246,240,0.45);
+    line-height: 1.75;
+  }
+
+  /* ── CONCIERGE ── */
+  #concierge { background: var(--ivory-dark); }
+  .concierge-hero {
+    background: var(--forest);
+    padding: 3rem 2rem;
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+  .concierge-hero h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; color: var(--ivory);
+    font-weight: 300; letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+  }
+  .concierge-hero p { 
+    font-size: 0.85rem; color: rgba(249,246,240,0.5);
+    max-width: 500px; margin: 0 auto;
+  }
+  .concierge-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+  .conc-card {
+    background: var(--white);
+    padding: 1.8rem 1.5rem;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.3s, transform 0.2s;
+    cursor: pointer;
+  }
+  .conc-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+  .conc-icon { font-size: 1.6rem; margin-bottom: 0.8rem; }
+  .conc-card h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; font-weight: 500;
+    margin-bottom: 0.4rem;
+  }
+  .conc-card p {
+    font-size: 0.78rem; color: var(--text-muted);
+    line-height: 1.7;
+  }
+  .conc-cta {
+    text-align: center; margin-top: 3rem;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.8rem;
+    background: var(--forest);
+    color: var(--ivory);
+    padding: 1.1rem 2.5rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    font-family: 'Jost', sans-serif;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.3s;
+    border: none; cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--forest-light); }
+  .btn-gold {
+    background: var(--gold); color: var(--charcoal);
+  }
+  .btn-gold:hover { background: var(--gold-light); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--charcoal);
+    padding: 4rem 1.5rem 2rem;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    color: var(--ivory); font-weight: 300;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.5rem;
+  }
+  .footer-sub {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--taupe);
+    margin-bottom: 2rem;
+  }
+  .footer-contact {
+    display: flex; flex-wrap: wrap; gap: 1.5rem;
+    justify-content: center; margin-bottom: 3rem;
+  }
+  .footer-contact a {
+    font-size: 0.78rem; color: var(--taupe-light);
+    text-decoration: none; letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+  .footer-contact a:hover { color: var(--gold-light); }
+  .footer-copy {
+    font-size: 0.65rem;
+    color: rgba(255,255,255,0.15);
+    letter-spacing: 0.1em;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding-top: 2rem;
+  }
+
+  /* ── FLOATING SUPPORT ── */
+  #float-support {
+    position: fixed; bottom: 2rem; right: 1.5rem;
+    z-index: 200;
+    display: flex; flex-direction: column; gap: 0.8rem;
+    align-items: flex-end;
+  }
+  .float-btn {
+    display: flex; align-items: center; gap: 0.7rem;
+    background: var(--forest);
+    color: var(--ivory);
+    padding: 0.85rem 1.3rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(42,37,32,0.25);
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: 1px solid rgba(181,150,62,0.2);
+  }
+  .float-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(42,37,32,0.3);
+  }
+  .float-btn.emergency-float {
+    background: #C0392B;
+    border-color: transparent;
+  }
+  .float-btn span { font-size: 1rem; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+
+  .fade-in {
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── VILLA IMAGE PLACEHOLDERS ── */
+  .villa-image {
+    width: 100%; aspect-ratio: 16/9;
+    background: linear-gradient(135deg, var(--forest) 0%, #1a2e26 100%);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(249,246,240,0.2);
+    font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase;
+    position: relative; overflow: hidden;
+    margin-bottom: 2rem;
+  }
+  .villa-image::after {
+    content: '🏡';
+    position: absolute;
+    font-size: 3rem; opacity: 0.15;
+  }
+  .villa-image-sm { aspect-ratio: 4/3; }
+
+  /* ── GOLD TAG ── */
+  .gold-tag {
+    display: inline-block;
+    background: var(--gold-pale);
+    border: 1px solid rgba(181,150,62,0.3);
+    color: var(--gold);
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    margin-bottom: 1rem;
+  }
+
+  /* mobile tweaks */
+  @media (max-width: 600px) {
+    section { padding: 4rem 1.25rem; }
+    .hero-cards { gap: 0.7rem; }
+    .hero-card { min-width: 120px; padding: 1rem 1.2rem; }
+    #float-support { bottom: 1.5rem; right: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ PASSWORD GATE ══ -->
+<div id="password-gate">
+  <div class="gate-logo">
+    <div class="eyebrow">Private Guest Access</div>
+    <h1>Aurora Serenity<br><em style="font-style:italic">Home</em></h1>
+    <div class="gate-divider"></div>
+    <p>La Fortuna · Costa Rica</p>
+  </div>
+  <div class="gate-form">
+    <label for="gate-pw">Enter your access code</label>
+    <input type="password" id="gate-pw" placeholder="••••••••" autocomplete="off">
+    <button class="gate-btn" onclick="checkPassword()">Enter</button>
+    <p class="gate-error" id="gate-error"></p>
+    <p class="gate-hint">Provided in your booking confirmation</p>
+  </div>
+</div>
+
+<!-- ══ NAVIGATION ══ -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="#hero">Aurora <span>Serenity</span></a>
+    <ul class="nav-links">
+      <li><a href="#manual">Manual</a></li>
+      <li><a href="#howto">How-To</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#local">Explore</a></li>
+      <li><a href="#concierge">Concierge</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ══ SECTION 1: HERO ══ -->
+<section id="hero">
+  <div class="hero-texture"></div>
+  <div class="hero-eyebrow">Private Guest Guide · La Fortuna, Costa Rica</div>
+  <h1 class="hero-title">Aurora<br><em>Serenity</em><br>Home</h1>
+  <div class="hero-divider"></div>
+  <p class="hero-sub">Welcome. This private guide has been crafted to ensure every moment of your stay unfolds with ease, warmth, and effortless luxury.</p>
+  <div class="hero-cards">
+    <div class="hero-card">
+      <div class="hero-card-label">Check-in</div>
+      <div class="hero-card-value">3:00 PM</div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-label">Check-out</div>
+      <div class="hero-card-value">11:00 AM</div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-label">Wi-Fi Network</div>
+      <div class="hero-card-value">AuroraHome5G</div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-label">Wi-Fi Password</div>
+      <div class="hero-card-value">Serenity2024</div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-label">Location</div>
+      <div class="hero-card-value">La Fortuna</div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll to explore</span>
+  </div>
+</section>
+
+<!-- ══ SECTION 2: ABOUT HOSTS ══ -->
+<section id="hosts">
+  <div class="section-inner fade-in">
+    <div class="section-eyebrow">Your Hosts</div>
+    <h2 class="section-title">Managed by <em>Natura Homes</em></h2>
+    <p class="section-lead">We are a boutique luxury property management company based in La Fortuna, dedicated to creating extraordinary stay experiences across Costa Rica's most beautiful destinations.</p>
+    <div class="hosts-grid">
+      <div class="host-card">
+        <div class="host-icon">🌿</div>
+        <h3>Premium Guest Support</h3>
+        <p>We're available before, during, and after your stay. No question is too small — we're here to serve.</p>
+      </div>
+      <div class="host-card">
+        <div class="host-icon">📍</div>
+        <h3>Local Expertise</h3>
+        <p>Born and rooted in La Fortuna, our team knows every corner of this volcanic paradise intimately.</p>
+      </div>
+      <div class="host-card">
+        <div class="host-icon">⚡</div>
+        <h3>Fast Response</h3>
+        <p>We respond to all messages within minutes. For urgent matters, call us directly — anytime.</p>
+      </div>
+      <div class="host-card">
+        <div class="host-icon">✨</div>
+        <h3>Concierge Level</h3>
+        <p>From private chefs to exclusive tours, we curate bespoke experiences tailored just for you.</p>
+      </div>
+    </div>
+    <div style="margin-top:2.5rem; display:flex; gap:1rem; flex-wrap:wrap;">
+      <a href="https://wa.me/50685675060" class="btn-primary btn-gold">📱 WhatsApp Us</a>
+      <a href="tel:+50685675060" class="btn-primary">📞 +506 8567 5060</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECTION 3: HOUSE MANUAL ══ -->
+<section id="manual">
+  <div class="section-wide fade-in">
+    <div class="section-eyebrow">House Manual</div>
+    <h2 class="section-title">Everything You <em>Need</em></h2>
+    <p class="section-lead">A curated map of where to find everything in your villa — so you spend more time enjoying and less time searching.</p>
+    <div class="manual-grid">
+      <div class="manual-item">
+        <div class="manual-icon">🗑️</div>
+        <div>
+          <h4>Trash Bags</h4>
+          <p>Located under the kitchen sink, right cabinet. Extra rolls in the laundry room shelf.</p>
+        </div>
+      </div>
+      <div class="manual-item">
+        <div class="manual-icon">🏊</div>
+        <div>
+          <h4>Pool Towels</h4>
+          <p>Fresh pool towels are in the wooden cabinet by the back terrace door. Please keep them poolside.</p>
+        </div>
+      </div>
+      <div class="manual-item">
+        <div class="manual-icon">🛏️</div>
+        <div>
+          <h4>Extra Linens</h4>
+          <p>Additional sets of linens and pillowcases are stored in the bedroom closet, top shelf.</p>
+        </div>
+      </div>
+      <div class="manual-item">
+        <div class="manual-icon">🔑</div>
+        <div>
+          <h4>Emergency Key</h4>
+          <p>A backup physical key is secured inside the lockbox on the left wall at the gate entrance.</p>
+        </div>
+      </div>
+      <div class="manual-item">
+        <div class="manual-icon">🩺</div>
+        <div>
+          <h4>First Aid Kit</h4>
+          <p>Located in the master bathroom, under the sink in the white box. Includes antiseptic and bandages.</p>
+        </div>
+      </div>
+      <div class="manual-item">
+        <div class="manual-icon">🔦</div>
+        <div>
+          <h4>Flashlights</h4>
+          <p>Two flashlights in the kitchen drawer (right of stove) and one by the breaker panel.</p>
+        </div>
+      </div>
+      <div class="manual-item">
+        <div class="manual-icon">☕</div>
+        <div>
+          <h4>Included Amenities</h4>
+          <p>Starter coffee, tea, sugar, salt & pepper, cooking oil, dish soap, laundry detergent, toiletries.</p>
+        </div>
+      </div>
+      <div class="manual-item">
+        <div class="manual-icon">🧹</div>
+        <div>
+          <h4>Cleaning Supplies</h4>
+          <p>Found in the laundry room — mop, broom, multi-surface spray, and extra paper towels.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECTION 4: HOW THINGS WORK ══ -->
+<section id="howto">
+  <div class="section-inner fade-in">
+    <div class="section-eyebrow">How Things Work</div>
+    <h2 class="section-title">Your Villa, <em>Demystified</em></h2>
+    <p class="section-lead">Step-by-step guides for every system in the home. Tap any item to expand instructions.</p>
+    <div class="how-accordion">
+      <div class="accord-item">
+        <button class="accord-btn" onclick="toggleAccord(this)">
+          <div class="accord-btn-left">
+            <span class="accord-btn-icon">🔐</span>
+            <span class="accord-btn-title">Smart Lock — Main Entrance</span>
+          </div>
+          <span class="accord-arrow">▾</span>
+        </button>
+        <div class="accord-body">
+          <p>The door uses a digital keypad. Your access code was sent with your booking confirmation.</p>
+          <ol>
+            <li>Approach the door — the keypad wakes automatically.</li>
+            <li>Enter your 6-digit code and press ✓ (checkmark).</li>
+            <li>The lock will beep twice and the door will release.</li>
+            <li>To lock: press the padlock icon on the keypad, or simply close the door firmly.</li>
+          </ol>
+          <p style="margin-top:0.8rem;"><strong>Code not working?</strong> See the Emergency Access section below or contact us immediately.</p>
+          <div class="video-placeholder"><span>▶</span> Video tutorial coming soon — ask us for a walkthrough via WhatsApp</div>
+        </div>
+      </div>
+      <div class="accord-item">
+        <button class="accord-btn" onclick="toggleAccord(this)">
+          <div class="accord-btn-left">
+            <span class="accord-btn-icon">🚪</span>
+            <span class="accord-btn-title">Automatic Gate</span>
+          </div>
+          <span class="accord-arrow">▾</span>
+        </button>
+        <div class="accord-body">
+          <p>The main entrance gate is motorized and controlled by the keypad at the driveway.</p>
+          <ol>
+            <li>Press the gate button (provided in your welcome message) on the exterior keypad.</li>
+            <li>Wait 5 seconds — the gate will open automatically.</li>
+            <li>Drive or walk through, and it will close automatically after 15 seconds.</li>
+            <li>From inside: use the wall button near the front door or the remote control in the kitchen drawer.</li>
+          </ol>
+          <p style="margin-top:0.8rem;"><strong>Gate not responding?</strong> Use the manual key stored in the lockbox. See Emergency Access section.</p>
+          <div class="video-placeholder"><span>▶</span> Gate operation video — request via WhatsApp</div>
+        </div>
+      </div>
+      <div class="accord-item">
+        <button class="accord-btn" onclick="toggleAccord(this)">
+          <div class="accord-btn-left">
+            <span class="accord-btn-icon">🍳</span>
+            <span class="accord-btn-title">Oven & Stovetop</span>
+          </div>
+          <span class="accord-arrow">▾</span>
+        </button>
+        <div class="accord-body">
+          <p>The kitchen features a gas stovetop and an electric oven.</p>
+          <ul>
+            <li><strong>Stovetop:</strong> Turn knob to desired heat, then press and hold the ignition button until lit. Release once you see a flame.</li>
+            <li><strong>Oven:</strong> Turn the top knob to select function (Bake/Broil/Convect), then set temperature with the second knob. Preheat for 10 min before use.</li>
+            <li>All pots, pans, baking trays, and utensils are in the lower kitchen cabinets.</li>
+          </ul>
+          <div class="video-placeholder"><span>▶</span> Oven & stove tutorial — request via WhatsApp</div>
+        </div>
+      </div>
+      <div class="accord-item">
+        <button class="accord-btn" onclick="toggleAccord(this)">
+          <div class="accord-btn-left">
+            <span class="accord-btn-icon">❄️</span>
+            <span class="accord-btn-title">Air Conditioning</span>
+          </div>
+          <span class="accord-arrow">▾</span>
+        </button>
+        <div class="accord-body">
+          <p>Each bedroom and the living area has individual AC units controlled by remote.</p>
+          <ul>
+            <li>Remotes are stored on top of each AC unit or on the bedside table.</li>
+            <li>Recommended temperature: 22–24°C for optimal comfort.</li>
+            <li>Please turn off AC when leaving rooms or the villa for extended periods.</li>
+            <li>If the unit doesn't respond, check the battery in the remote or contact us.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="accord-item">
+        <button class="accord-btn" onclick="toggleAccord(this)">
+          <div class="accord-btn-left">
+            <span class="accord-btn-icon">📺</span>
+            <span class="accord-btn-title">TV & Streaming</span>
+          </div>
+          <span class="accord-arrow">▾</span>
+        </button>
+        <div class="accord-body">
+          <p>The Smart TV is pre-loaded with Netflix, Prime Video, and YouTube.</p>
+          <ol>
+            <li>Turn on with the black remote — press the large circle button.</li>
+            <li>Use the home button (🏠) to access all apps.</li>
+            <li>Netflix: use the guest profile — no need to log in with your account.</li>
+            <li>For HDMI (laptop): use the HDMI cable in the TV cabinet, then press Input/Source.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="accord-item">
+        <button class="accord-btn" onclick="toggleAccord(this)">
+          <div class="accord-btn-left">
+            <span class="accord-btn-icon">📶</span>
+            <span class="accord-btn-title">Wi-Fi Troubleshooting</span>
+          </div>
+          <span class="accord-arrow">▾</span>
+        </button>
+        <div class="accord-body">
+          <p>If the Wi-Fi appears slow or disconnected:</p>
+          <ol>
+            <li>The router is located on the shelf in the living room (white box with a green light).</li>
+            <li>Unplug it from the wall, wait 30 seconds, then plug it back in.</li>
+            <li>Wait 2 minutes for full reconnection, then try connecting again.</li>
+            <li>If issues persist, contact Natura Homes immediately — we can reset remotely.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECTION 5: FAQ ══ -->
+<section id="faq">
+  <div class="section-inner fade-in">
+    <div class="section-eyebrow">Frequently Asked</div>
+    <h2 class="section-title">Quick <em>Answers</em></h2>
+    <p class="section-lead">The most common questions from our guests, answered with clarity and care.</p>
+    <div class="faq-grid">
+      <div class="faq-card">
+        <div class="faq-q">⚡ What if the electricity goes out?</div>
+        <div class="faq-a">Brief outages are common in La Fortuna during storms. Flashlights are in the kitchen drawer. The breaker panel is in the laundry room. If outage lasts over 30 min, contact us and we'll report to ICE (local utility).</div>
+      </div>
+      <div class="faq-card">
+        <div class="faq-q">💧 What if water service stops?</div>
+        <div class="faq-a">The villa has a reserve water tank. If supply stops, water will continue flowing for several hours. Contact us immediately — we'll coordinate with the local water authority (ASADA).</div>
+      </div>
+      <div class="faq-card">
+        <div class="faq-q">🔐 Smart lock or gate keypad fails?</div>
+        <div class="faq-a">Use the physical backup key stored in the lockbox at the entrance gate (code provided separately). Contact us immediately and we'll assist with a quick remote reset or in-person support.</div>
+      </div>
+      <div class="faq-card">
+        <div class="faq-q">📦 Do I need to buy essentials?</div>
+        <div class="faq-a">The villa is stocked with starter essentials (coffee, tea, oil, soap, toiletries, paper products). For extended stays or full cooking, we recommend a grocery run to La Fortuna's SuperMas or MaxiMercado.</div>
+      </div>
+      <div class="faq-card">
+        <div class="faq-q">🗓️ What should I do at checkout?</div>
+        <div class="faq-a">Turn off all lights, AC, and fans. Place dirty linens in the laundry basket. Take out the trash to the bin near the gate. Leave keys on the kitchen counter and message us on WhatsApp when you've departed.</div>
+      </div>
+      <div class="faq-card">
+        <div class="faq-q">📞 How do I contact support?</div>
+        <div class="faq-a">WhatsApp is fastest: +506 8567 5060. We typically respond within minutes. For after-hours emergencies, the same number is monitored 24/7. You can also email us at stay@naturahomes.cr</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECTION 6: EMERGENCY ACCESS ══ -->
+<section id="emergency">
+  <div class="section-inner fade-in">
+    <div class="section-eyebrow">Emergency Access</div>
+    <h2 class="section-title" style="color:var(--ivory);">When You <em style="color:#E07070;">Need Help</em></h2>
+    <p class="section-lead">Follow these steps calmly. We are always reachable and will respond immediately.</p>
+    <div class="emergency-steps">
+      <div class="e-step">
+        <div class="e-step-num">01</div>
+        <div>
+          <h4>Gate Won't Open?</h4>
+          <p>Locate the manual override key inside the lockbox on the left pillar of the gate. Code: provided in your booking confirmation. Insert the key into the manual slot at the base of the gate post.</p>
+        </div>
+      </div>
+      <div class="e-step">
+        <div class="e-step-num">02</div>
+        <div>
+          <h4>Door Lock Unresponsive?</h4>
+          <p>The physical backup key is in the same lockbox. It opens the side entrance door directly. Never force the smart lock mechanism — call us first.</p>
+        </div>
+      </div>
+      <div class="e-step">
+        <div class="e-step-num">03</div>
+        <div>
+          <h4>Power Outage?</h4>
+          <p>Flashlights: kitchen drawer (right of stove) and laundry room shelf. Breaker panel: laundry room, left wall. Check if main breaker has tripped — flip it back. If no power after reset, call us.</p>
+        </div>
+      </div>
+      <div class="e-step">
+        <div class="e-step-num">04</div>
+        <div>
+          <h4>Medical or Safety Emergency</h4>
+          <p>Call 911 immediately. Then contact Natura Homes. The nearest hospital (Hospital San Carlos) is 20 min from the villa. We can coordinate transport assistance.</p>
+        </div>
+      </div>
+      <div class="e-step">
+        <div class="e-step-num">05</div>
+        <div>
+          <h4>Still Stuck? Call Us Now.</h4>
+          <p>We monitor this line 24 hours a day. No situation is too minor to reach out — we would rather you call and not need us than need us and not call.</p>
+        </div>
+      </div>
+    </div>
+    <a href="https://wa.me/50685675060?text=🚨 Emergency at Aurora Serenity Home — I need immediate assistance." class="emergency-cta">
+      🚨 Emergency Contact — WhatsApp Now
+    </a>
+    <p style="color:rgba(249,246,240,0.3);font-size:0.75rem;margin-top:1rem;">Costa Rica Emergency Services: <strong style="color:rgba(249,246,240,0.5);">911</strong></p>
+  </div>
+</section>
+
+<!-- ══ SECTION 7: CHECKOUT ══ -->
+<section id="checkout">
+  <div class="section-inner fade-in">
+    <div class="section-eyebrow">Checkout Guide</div>
+    <h2 class="section-title">Your Graceful <em>Departure</em></h2>
+    <p class="section-lead">We hope your stay was everything you dreamed of. Before you go, here's a gentle checklist to ensure a smooth handover.</p>
+    <ul class="checkout-list">
+      <li>Turn off all lights, ceiling fans, and air conditioning units</li>
+      <li>Ensure the pool area is tidy and towels are returned to the cabinet</li>
+      <li>Place all used towels and linens in the laundry basket in the master bedroom</li>
+      <li>Bag all trash and place it in the bin by the main gate</li>
+      <li>Wash any dishes or place them in the dishwasher and run a quick cycle</li>
+      <li>Return all keys to the kitchen counter (smart lock will auto-lock)</li>
+      <li>Close and lock all windows and sliding doors</li>
+      <li>Send a quick WhatsApp to confirm your departure: +506 8567 5060</li>
+      <li>Leave a review on Airbnb — your feedback means the world to us 🌿</li>
+    </ul>
+    <div style="margin-top:2rem;">
+      <a href="https://wa.me/50685675060?text=Hi! I've just checked out of Aurora Serenity Home. Thank you!" class="btn-primary btn-gold">✓ Notify Natura Homes of Departure</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECTION 8: GUIDELINES ══ -->
+<section id="guidelines">
+  <div class="section-inner fade-in">
+    <div class="section-eyebrow">House Guidelines</div>
+    <h2 class="section-title">Respecting the <em>Sanctuary</em></h2>
+    <p class="section-lead">Aurora Serenity Home is a private luxury villa shared with future guests and the surrounding nature. We ask for your mindful stewardship.</p>
+    <div class="guide-grid">
+      <div class="guide-card">
+        <h4>👥 Registered Guests Only</h4>
+        <p>Only guests listed in the booking may stay or visit overnight. Unauthorized parties or gatherings are not permitted.</p>
+      </div>
+      <div class="guide-card">
+        <h4>🔇 Quiet Hours</h4>
+        <p>Please observe quiet hours after 10:00 PM and before 8:00 AM, out of respect for the neighborhood and local wildlife.</p>
+      </div>
+      <div class="guide-card">
+        <h4>🐾 Pets</h4>
+        <p>Pets are only permitted if approved prior to check-in. Please confirm with Natura Homes before bringing animals onto the property.</p>
+      </div>
+      <div class="guide-card">
+        <h4>🚬 Smoke-Free Interior</h4>
+        <p>Smoking is strictly prohibited indoors. Designated smoking areas are on the outer terrace only. Please dispose of cigarettes responsibly.</p>
+      </div>
+      <div class="guide-card">
+        <h4>🌊 Pool & Water</h4>
+        <p>No glass near the pool. Please shower before swimming. Pool operates 7 AM – 10 PM. No diving — the pool is shallow.</p>
+      </div>
+      <div class="guide-card">
+        <h4>♻️ Sustainability</h4>
+        <p>We compost organics and separate recyclables. Instructions are on the bin labels. Please conserve water and energy — this is jungle country.</p>
+      </div>
+      <div class="guide-card">
+        <h4>⚠️ Report Issues Quickly</h4>
+        <p>Found something broken or unusual? Please tell us right away. We prefer to fix things fast rather than have them impact your stay.</p>
+      </div>
+      <div class="guide-card">
+        <h4>🔐 Security</h4>
+        <p>Always lock the gate and entrance door when leaving. Keep valuables in the in-room safe (bedroom closet). Natura Homes is not liable for unsecured items.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECTION 9: LOCAL RECOMMENDATIONS ══ -->
+<section id="local">
+  <div class="section-wide fade-in">
+    <div class="section-eyebrow">Explore La Fortuna</div>
+    <h2 class="section-title" style="color:var(--ivory);">Curated by <em>Natura Homes</em></h2>
+    <p class="section-lead">Our personal recommendations for the finest experiences La Fortuna and Arenal have to offer — all bookable through your concierge.</p>
+    <div class="recs-grid">
+      <div class="rec-card">
+        <div class="rec-icon">🍽️</div>
+        <div class="rec-category">Fine Dining</div>
+        <h4>Don Rufino</h4>
+        <p>La Fortuna's most acclaimed restaurant. Gallo pinto reimagined with modern technique. Reserve ahead.</p>
+      </div>
+      <div class="rec-card">
+        <div class="rec-icon">♨️</div>
+        <div class="rec-category">Hot Springs</div>
+        <h4>Tabacón Grand Spa</h4>
+        <p>Thermal rivers fed by Arenal Volcano. Utterly transformative — especially at night under the stars.</p>
+      </div>
+      <div class="rec-card">
+        <div class="rec-icon">🦜</div>
+        <div class="rec-category">Wildlife</div>
+        <h4>Arenal Observatory</h4>
+        <p>Sloths, toucans, and howler monkeys in their natural habitat with an unmatched volcano view.</p>
+      </div>
+      <div class="rec-card">
+        <div class="rec-icon">🛶</div>
+        <div class="rec-category">Adventure</div>
+        <h4>Caño Negro Safari Float</h4>
+        <p>Gentle river safari through pristine wetland wildlife refuge. Best at sunrise. We can arrange private boats.</p>
+      </div>
+      <div class="rec-card">
+        <div class="rec-icon">💆</div>
+        <div class="rec-category">Wellness</div>
+        <h4>Eco Termales</h4>
+        <p>Intimate, uncrowded hot springs with a local feel. Limited to 100 guests — serene and unhurried.</p>
+      </div>
+      <div class="rec-card">
+        <div class="rec-icon">🏍️</div>
+        <div class="rec-category">Premium Transport</div>
+        <h4>Private Driver</h4>
+        <p>We work with trusted bilingual drivers for airport transfers and day excursions. Book through us.</p>
+      </div>
+      <div class="rec-card">
+        <div class="rec-icon">👨‍🍳</div>
+        <div class="rec-category">Private Chef</div>
+        <h4>Villa Dining</h4>
+        <p>Gourmet Costa Rican cuisine prepared in your own villa kitchen. Menu customization available.</p>
+      </div>
+      <div class="rec-card">
+        <div class="rec-icon">🌋</div>
+        <div class="rec-category">Exclusive Tour</div>
+        <h4>Volcano Night Walk</h4>
+        <p>Private guided night tour of Arenal's lava fields with a volcanologist-trained guide. Unforgettable.</p>
+      </div>
+    </div>
+    <div style="margin-top:2.5rem;">
+      <a href="https://wa.me/50685675060?text=Hi, I'd like to book some local experiences during my stay at Aurora Serenity Home." class="btn-primary btn-gold">Book an Experience →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECTION 10: CONCIERGE ══ -->
+<section id="concierge">
+  <div class="section-wide fade-in">
+    <div class="section-eyebrow">Concierge Services</div>
+    <h2 class="section-title">Elevated <em>Experiences</em></h2>
+    <p class="section-lead">Aurora Serenity Home guests have access to our full concierge program. Every service is bookable via WhatsApp — typically with 24–48 hours notice.</p>
+    <div class="concierge-hero">
+      <h3>"Tell us what you dream of.<br>We'll make it happen."</h3>
+      <p>— Natura Homes Concierge Team</p>
+    </div>
+    <div class="concierge-grid">
+      <div class="conc-card">
+        <div class="conc-icon">👨‍🍳</div>
+        <h4>Private Chef</h4>
+        <p>In-villa dining with a professional chef. From casual dinners to romantic tasting menus.</p>
+      </div>
+      <div class="conc-card">
+        <div class="conc-icon">🌹</div>
+        <h4>Romantic Setup</h4>
+        <p>Rose petals, candles, champagne, and curated décor for proposals, anniversaries, or surprises.</p>
+      </div>
+      <div class="conc-card">
+        <div class="conc-icon">🛒</div>
+        <h4>Grocery Pre-Stocking</h4>
+        <p>Send us your list before arrival and we'll stock the kitchen so you arrive to a ready home.</p>
+      </div>
+      <div class="conc-card">
+        <div class="conc-icon">🚗</div>
+        <h4>Private Transportation</h4>
+        <p>Airport pickups, inter-city transfers, and private day trips with vetted bilingual drivers.</p>
+      </div>
+      <div class="conc-card">
+        <div class="conc-icon">💆‍♀️</div>
+        <h4>Spa & Massages</h4>
+        <p>Certified massage therapists come to the villa. Swedish, deep tissue, and hot stone available.</p>
+      </div>
+      <div class="conc-card">
+        <div class="conc-icon">🎟️</div>
+        <h4>Tours & Experiences</h4>
+        <p>Volcano hikes, waterfall swims, zip-lines, wildlife tours — curated and pre-reserved for you.</p>
+      </div>
+      <div class="conc-card">
+        <div class="conc-icon">🎂</div>
+        <h4>Special Occasions</h4>
+        <p>Birthday cakes, welcome packages, flowers, music setup — we turn your stay into a celebration.</p>
+      </div>
+      <div class="conc-card">
+        <div class="conc-icon">🧺</div>
+        <h4>Laundry Service</h4>
+        <p>Drop-off laundry service available with same-day or next-day turnaround. Ask us for scheduling.</p>
+      </div>
+    </div>
+    <div class="conc-cta">
+      <a href="https://wa.me/50685675060?text=Hi, I'd like to arrange a concierge service during my stay at Aurora Serenity Home." class="btn-primary btn-gold" style="font-size:0.72rem;padding:1.2rem 3rem;">
+        ✨ Request Concierge Service
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-logo">Aurora Serenity Home</div>
+  <div class="footer-sub">Managed exclusively by Natura Homes · La Fortuna, Costa Rica</div>
+  <div class="footer-contact">
+    <a href="https://wa.me/50685675060">📱 WhatsApp: +506 8567 5060</a>
+    <a href="mailto:stay@naturahomes.cr">✉️ stay@naturahomes.cr</a>
+    <a href="tel:+50685675060">📞 Call Us</a>
+  </div>
+  <p class="footer-copy">© 2024 Natura Homes · Private Guest Guide · Not for public distribution</p>
+</footer>
+
+<!-- ══ FLOATING SUPPORT ══ -->
+<div id="float-support">
+  <a href="https://wa.me/50685675060?text=🚨 Emergency at Aurora Serenity Home" class="float-btn emergency-float">
+    <span>🚨</span> Emergency
+  </a>
+  <a href="https://wa.me/50685675060" class="float-btn">
+    <span>💬</span> Support
+  </a>
+</div>
+
+<script>
+// ── Password Gate
+const PASS = "aurora2024";
+function checkPassword() {
+  const val = document.getElementById('gate-pw').value.trim().toLowerCase();
+  const err = document.getElementById('gate-error');
+  if (val === PASS) {
+    document.getElementById('password-gate').classList.add('hidden');
+    document.body.style.overflow = '';
+  } else {
+    err.textContent = 'Incorrect code. Please try again or contact your host.';
+    document.getElementById('gate-pw').value = '';
+    document.getElementById('gate-pw').focus();
+  }
+}
+document.getElementById('gate-pw').addEventListener('keydown', e => {
+  if (e.key === 'Enter') checkPassword();
+});
+document.body.style.overflow = 'hidden';
+
+// ── Accordion
+function toggleAccord(btn) {
+  const item = btn.closest('.accord-item');
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.accord-item.open').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+
+// ── Nav hide on scroll down
+let lastY = 0;
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('nav');
+  const y = window.scrollY;
+  if (y > lastY && y > 120) nav.classList.add('hide');
+  else nav.classList.remove('hide');
+  lastY = y;
+}, { passive: true });
+
+// ── Intersection Observer for fade-in
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
